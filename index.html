@@ -82,7 +82,10 @@ h2{margin:0;font-size:clamp(26px,3vw,34px);font-weight:900;line-height:1.3}
 .tag{align-self:flex-start;margin-top:6px;padding:2px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--accent)}
 .work .tag + strong{margin-top:0}
 .work small{font-size:13px;color:var(--soft);line-height:1.6}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px;margin-top:28px}
+/* できること：2列（7枚なら最後の1枚は横いっぱい）、スマホは1列。4列だと「文字アニメ・オープニング」などの題が途中で折れる */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.cards .card:last-child:nth-child(odd){grid-column:1/-1}
+@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px}
 .card h3{margin:0;font-size:19px}
 .card p{margin:10px 0 0;font-size:15px;color:var(--body)}
@@ -178,7 +181,10 @@ dialog.player::backdrop{background:rgba(8,8,10,.86)}
     <h2>できること</h2>
     <div class="cards">
       <div class="card"><h3>字幕・テロップ</h3><p>話す語に合わせて出し入れ。読み切れる速さに字数を調整します。</p></div>
+      <div class="card"><h3>翻訳字幕</h3><p>英語のスピーチやインタビューを文字に起こし、話す時刻に合わせた日本語字幕に。</p></div>
       <div class="card"><h3>図とグラフの動き</h3><p>数字・地図・グラフを動かして、解説を一目で伝えます。</p></div>
+      <div class="card"><h3>アニメ・キャラの掛け合い</h3><p>コードで描いた2Dアニメ、声と口パクのついたキャラの解説。</p></div>
+      <div class="card"><h3>文字アニメ・オープニング</h3><p>言葉の意味を動きに変える文字アニメ、動画の頭に置くオープニング。</p></div>
       <div class="card"><h3>音楽PV・歌詞</h3><p>歌い出しに合わせた歌詞、光るコード、生成映像の短編風PV。</p></div>
       <div class="card"><h3>音のととのえ</h3><p>BGMと声の大きさの差、完成の音量を測ってそろえます。</p></div>
     </div>
