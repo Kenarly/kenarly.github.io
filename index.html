@@ -77,6 +77,10 @@ h2{margin:0;font-size:clamp(26px,3vw,34px);font-weight:900;line-height:1.3}
 .work:hover .play{transform:translateY(-4px)}
 .play::before{content:"";margin-left:3px;border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent #111113}
 .work strong{font-size:16px;line-height:1.5;margin-top:6px}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:36px 24px}
+.work.wide img{aspect-ratio:16/9}
+.tag{align-self:flex-start;margin-top:6px;padding:2px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--accent)}
+.work .tag + strong{margin-top:0}
 .work small{font-size:13px;color:var(--soft);line-height:1.6}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px;margin-top:28px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px}
@@ -101,7 +105,9 @@ footer{margin-top:clamp(64px,8vw,96px);border-top:1px solid var(--line)}
 dialog.player{padding:0;border:0;background:transparent;color:#F3F1EC;max-width:none;max-height:none;overflow:visible}
 dialog.player::backdrop{background:rgba(8,8,10,.86)}
 .player .box{display:flex;flex-direction:column;align-items:center;gap:12px;width:min(92vw,calc((100svh - 140px) * 9 / 16),420px)}
+.player.is-wide .box{width:min(92vw,calc((100svh - 140px) * 16 / 9),1100px)}
 .player .frame{position:relative;width:100%;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000;border:1px solid #2E2E35}
+.player.is-wide .frame{aspect-ratio:16/9}
 .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .player .top{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .player .ttl{font-weight:700;font-size:15px;line-height:1.4}
@@ -236,13 +242,19 @@ dialog.player::backdrop{background:rgba(8,8,10,.86)}
     ['C0Rhf0b83ys', '音楽PV', '月 弾き語りを映像化', '押さえるコードが光る'],
     ['Y_2zAoFFzyg', '音楽PV', 'かもめはかもめ サビ', '歌詞を語の単位で出すショート'],
     ['85X7xhM500k', '癒し・ループ', '4-2-8-2 呼吸法', '一緒に呼吸できるガイド'],
-    ['HtklPLJCVLo', '癒し・ループ', '終わらないズーム', '約30万倍の奥にまた同じ景色']
-  ].map(([id, cat, title, note]) => ({ id, cat, title, note }));
+    ['HtklPLJCVLo', '癒し・ループ', '終わらないズーム', '約30万倍の奥にまた同じ景色'],
+    ['g0g3JbobYoI', '横型', 'なごり雪 短編映画風PV（フル）', '1曲まるごと、歌詞とコード付き', '音楽PV'],
+    ['mQ5faYyrWoI', '横型', '日本酒講座 第1回「発酵という奇跡」', 'キャラ2人の掛け合いで学ぶ解説', '解説'],
+    ['vNLpQlzZErY', '横型', '誰の履歴書？', '白紙から万年筆で書き上げるオープニング', 'オープニング'],
+    ['EtYKEpconcE', '横型', 'はじめての空', 'コードで描いた2Dアニメ', 'アニメ'],
+    ['yobQsuvOhl8', '横型', '君は想像以上だ', '言葉の意味を動きに変えた文字アニメ', '文字アニメ']
+  ].map(([id, cat, title, note, tag]) => ({ id, cat, title, note, tag, wide: cat === '横型' }));
   const cats = [
     ['explain', '解説・情報', '数字や地図、グラフを動かして、むずかしい話を短く伝える'],
     ['ad', '広告・PR', '商品やサービス、お店の魅力を、写真とモーションで見せる'],
     ['music', '音楽PV', '弾き語りの歌詞とコードを、映像に合わせて見せる'],
-    ['calm', '癒し・ループ', 'くり返し見ていられる、落ち着いた映像']
+    ['calm', '癒し・ループ', 'くり返し見ていられる、落ち着いた映像'],
+    ['wide', '横型', 'YouTube の本編向け。16:9 の長めの作品']
   ].map(([key, name, lead]) => ({ key, name, lead, items: works.filter(w => w.cat === name) }));
   const chipsEl = document.getElementById('chips');
   const groupsEl = document.getElementById('groups');
@@ -250,8 +262,9 @@ dialog.player::backdrop{background:rgba(8,8,10,.86)}
 
   const card = w => {
     const a = document.createElement('a');
-    a.className = 'work';
-    a.href = 'https://www.youtube.com/shorts/' + w.id;
+    a.className = w.wide ? 'work wide' : 'work';
+    a.href = w.wide ? 'https://www.youtube.com/watch?v=' + w.id : 'https://www.youtube.com/shorts/' + w.id;
+    a.dataset.yt = w.id;
     a.target = '_blank';
     a.rel = 'noopener';
     const shot = document.createElement('span');
@@ -268,7 +281,14 @@ dialog.player::backdrop{background:rgba(8,8,10,.86)}
     t.textContent = w.title;
     const n = document.createElement('small');
     n.textContent = w.note;
-    a.append(shot, t, n);
+    if (w.tag) {
+      const tag = document.createElement('span');
+      tag.className = 'tag';
+      tag.textContent = w.tag;
+      a.append(shot, tag, t, n);
+    } else {
+      a.append(shot, t, n);
+    }
     return a;
   };
 
@@ -294,7 +314,7 @@ dialog.player::backdrop{background:rgba(8,8,10,.86)}
     p.textContent = c.lead;
     head.append(h, p);
     const grid = document.createElement('div');
-    grid.className = 'grid';
+    grid.className = c.key === 'wide' ? 'grid wide' : 'grid';
     grid.append(...c.items.map(card));
     g.append(head, grid);
     return g;
@@ -312,20 +332,22 @@ dialog.player::backdrop{background:rgba(8,8,10,.86)}
     ifr.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     ifr.allowFullscreen = true;
     frame.replaceChildren(ifr);
-    titleEl.textContent = byId[id] ? byId[id].title : fallbackTitle;
-    ytLink.href = 'https://www.youtube.com/shorts/' + id;
+    const w = byId[id];
+    titleEl.textContent = w ? w.title : fallbackTitle;
+    dlg.classList.toggle('is-wide', !!(w && w.wide));
+    ytLink.href = w && w.wide ? 'https://www.youtube.com/watch?v=' + id : 'https://www.youtube.com/shorts/' + id;
     dlg.showModal();
   };
   dlg.addEventListener('close', () => frame.replaceChildren());
   document.getElementById('playerClose').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   document.addEventListener('click', e => {
-    const a = e.target.closest('a[href^="https://www.youtube.com/shorts/"]');
+    const a = e.target.closest('a[data-yt], a[href^="https://www.youtube.com/shorts/"]');
     if (!a || a === ytLink || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     if (typeof dlg.showModal !== 'function') return;
     e.preventDefault();
     const img = a.querySelector('img');
-    open(a.href.split('/shorts/')[1], img ? img.alt : '');
+    open(a.dataset.yt || a.href.split('/shorts/')[1], img ? img.alt : '');
   });
 }
 </script>
