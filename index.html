@@ -60,10 +60,14 @@ h2{margin:0;font-size:clamp(26px,3vw,34px);font-weight:900;line-height:1.3}
 .sub{margin:4px 0 0;font-size:15px;color:var(--soft)}
 .works-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{min-height:44px;padding:0 18px;border-radius:999px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;background:transparent;color:var(--ink);border:1.5px solid var(--line2)}
-.chips button:hover{border-color:var(--ink)}
-.chips button[aria-pressed=true]{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,168px),1fr));gap:36px 20px;margin-top:32px}
+.chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;color:var(--ink);border:1.5px solid var(--line2)}
+.chips a:hover{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
+.group{margin-top:clamp(40px,5vw,64px);scroll-margin-top:90px}
+.group-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.group-head h3{margin:0;font-size:clamp(22px,2.4vw,26px);font-weight:900;line-height:1.3}
+.group-head .num{margin-left:10px;font-family:Archivo,sans-serif;font-size:15px;font-weight:800;color:var(--accent)}
+.group-head p{margin:0;font-size:15px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,168px),1fr));gap:36px 20px;margin-top:24px}
 @media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}}
 .work{display:flex;flex-direction:column;gap:8px;color:var(--ink);text-decoration:none}
 .work .shot{position:relative}
@@ -72,8 +76,7 @@ h2{margin:0;font-size:clamp(26px,3vw,34px);font-weight:900;line-height:1.3}
 .play{position:absolute;right:10px;bottom:10px;width:40px;height:40px;border-radius:50%;background:var(--amber);display:grid;place-items:center;transition:transform .25s ease}
 .work:hover .play{transform:translateY(-4px)}
 .play::before{content:"";margin-left:3px;border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent #111113}
-.cat{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.04em;margin-top:4px}
-.work strong{font-size:16px;line-height:1.5}
+.work strong{font-size:16px;line-height:1.5;margin-top:6px}
 .work small{font-size:13px;color:var(--soft);line-height:1.6}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px;margin-top:28px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px}
@@ -160,9 +163,9 @@ dialog.player::backdrop{background:rgba(8,8,10,.86)}
         <h2>作品</h2>
         <p class="sub">タップするとこのページで再生します</p>
       </div>
-      <div class="chips" id="chips" role="group" aria-label="分類で絞り込む"></div>
+      <nav class="chips" id="chips" aria-label="分類へ移動"></nav>
     </div>
-    <div class="grid" id="grid"></div>
+    <div id="groups"></div>
   </section>
 
   <section id="skills" class="wrap">
@@ -235,11 +238,15 @@ dialog.player::backdrop{background:rgba(8,8,10,.86)}
     ['85X7xhM500k', '癒し・ループ', '4-2-8-2 呼吸法', '一緒に呼吸できるガイド'],
     ['HtklPLJCVLo', '癒し・ループ', '終わらないズーム', '約30万倍の奥にまた同じ景色']
   ].map(([id, cat, title, note]) => ({ id, cat, title, note }));
-  const cats = ['すべて', '解説・情報', '広告・PR', '音楽PV', '癒し・ループ'];
+  const cats = [
+    ['explain', '解説・情報', '数字や地図、グラフを動かして、むずかしい話を短く伝える'],
+    ['ad', '広告・PR', '商品やサービス、お店の魅力を、写真とモーションで見せる'],
+    ['music', '音楽PV', '弾き語りの歌詞とコードを、映像に合わせて見せる'],
+    ['calm', '癒し・ループ', 'くり返し見ていられる、落ち着いた映像']
+  ].map(([key, name, lead]) => ({ key, name, lead, items: works.filter(w => w.cat === name) }));
   const chipsEl = document.getElementById('chips');
-  const gridEl = document.getElementById('grid');
+  const groupsEl = document.getElementById('groups');
   document.getElementById('count').textContent = works.length + '本';
-  let current = 'すべて';
 
   const card = w => {
     const a = document.createElement('a');
@@ -257,30 +264,41 @@ dialog.player::backdrop{background:rgba(8,8,10,.86)}
     play.className = 'play';
     play.setAttribute('aria-hidden', 'true');
     shot.append(img, play);
-    const cat = document.createElement('span');
-    cat.className = 'cat';
-    cat.textContent = w.cat;
     const t = document.createElement('strong');
     t.textContent = w.title;
     const n = document.createElement('small');
     n.textContent = w.note;
-    a.append(shot, cat, t, n);
+    a.append(shot, t, n);
     return a;
   };
 
-  const render = () => {
-    chipsEl.replaceChildren(...cats.map(c => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      const n = c === 'すべて' ? works.length : works.filter(w => w.cat === c).length;
-      b.textContent = c + ' ' + n;
-      b.setAttribute('aria-pressed', String(c === current));
-      b.addEventListener('click', () => { current = c; render(); });
-      return b;
-    }));
-    gridEl.replaceChildren(...works.filter(w => current === 'すべて' || w.cat === current).map(card));
-  };
-  render();
+  chipsEl.replaceChildren(...cats.map(c => {
+    const l = document.createElement('a');
+    l.href = '#cat-' + c.key;
+    l.textContent = c.name + ' ' + c.items.length;
+    return l;
+  }));
+  groupsEl.replaceChildren(...cats.map(c => {
+    const g = document.createElement('div');
+    g.className = 'group';
+    g.id = 'cat-' + c.key;
+    const head = document.createElement('div');
+    head.className = 'group-head';
+    const h = document.createElement('h3');
+    h.textContent = c.name;
+    const num = document.createElement('span');
+    num.className = 'num';
+    num.textContent = c.items.length + '本';
+    h.append(num);
+    const p = document.createElement('p');
+    p.textContent = c.lead;
+    head.append(h, p);
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+    grid.append(...c.items.map(card));
+    g.append(head, grid);
+    return g;
+  }));
 
   const dlg = document.getElementById('player');
   const frame = document.getElementById('playerFrame');
