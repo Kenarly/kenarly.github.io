@@ -89,6 +89,14 @@ h2{margin:0;font-size:clamp(26px,3vw,34px);font-weight:900;line-height:1.3}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px}
 .card h3{margin:0;font-size:19px}
 .card p{margin:10px 0 0;font-size:15px;color:var(--body)}
+/* 選んでいただける理由：大きな番号＋題＋一言。2列、スマホは1列 */
+.label{margin:0 0 6px;font-family:Archivo,sans-serif;font-size:13px;font-weight:800;letter-spacing:.18em;color:var(--accent)}
+.reasons{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px}
+@media(max-width:560px){.reasons{grid-template-columns:minmax(0,1fr)}}
+.reasons li{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:start;padding-top:18px;border-top:1px solid var(--line)}
+.reasons .n{grid-row:span 2;font-family:Archivo,sans-serif;font-size:44px;font-weight:800;line-height:1;color:var(--amber)}
+.reasons h3{margin:2px 0 0;font-size:19px}
+.reasons p{margin:6px 0 0;font-size:15px;color:var(--body)}
 .steps{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:20px 14px}
 .steps li{border-top:3px solid var(--line2);padding-top:14px}
 .steps li:first-child{border-color:var(--amber)}
@@ -189,6 +197,17 @@ dialog.player::backdrop{background:rgba(8,8,10,.86)}
       <div class="card"><h3>音楽PV・歌詞</h3><p>歌い出しに合わせた歌詞、光るコード、生成映像の短編風PV。</p></div>
       <div class="card"><h3>効果音・BGM</h3><p>場面に合う効果音とBGMを入れ、声との大きさの差と完成の音量を測ってそろえます。</p></div>
     </div>
+  </section>
+
+  <section id="reason" class="wrap">
+    <p class="label">REASON</p>
+    <h2>選んでいただける理由</h2>
+    <ol class="reasons">
+      <li><div class="n">01</div><h3>窓口はひとり、最後まで</h3><p>構成・字幕・動き・音まで同じ人が仕上げます。伝えたいことが途中で薄まりません。</p></li>
+      <li><div class="n">02</div><h3>動く形で確かめてから<span class="nw">書き出す</span></h3><p>初稿は動く画面でご確認いただき、OK をいただいてから仕上げます。</p></li>
+      <li><div class="n">03</div><h3>数字で確かめてから納品</h3><p>完成の音量を測ってそろえ、字幕は話した言葉と突き合わせてからお渡しします。</p></li>
+      <li><div class="n">04</div><h3>コードで描くから、直しが速い</h3><p>図や文字の動きはコードで作るので、数字や言葉の差し替え、縦と横の作り分けもそのまま。</p></li>
+    </ol>
   </section>
 
   <section id="flow" class="wrap">
