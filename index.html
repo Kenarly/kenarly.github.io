@@ -36,6 +36,8 @@ nav a:hover{color:var(--accent)}
 .btn.line{border:1.5px solid var(--line2);color:var(--ink)}
 .btn.line:hover{border-color:var(--ink)}
 nav .btn{min-height:42px;padding:0 18px;color:#111113}
+/* スマホの幅：「お問い合わせ」ボタンまで 1 段に収めるため、間とボタンの余白を詰める */
+@media(max-width:420px){nav{gap:2px 14px;font-size:14px}nav .btn{padding:0 14px}}
 .hero{display:flex;flex-wrap:wrap;align-items:center;gap:40px 56px;padding-block:clamp(40px,7vw,88px) clamp(32px,5vw,56px)}
 .hero-copy{flex:1 1 440px;display:flex;flex-direction:column;gap:22px}
 .kicker{margin:0;font-size:15px;font-weight:700;color:var(--accent)}
@@ -143,7 +145,7 @@ dialog.player::backdrop{background:rgba(8,8,10,.86)}
       <a href="#works">作品</a>
       <a href="#skills">できること</a>
       <a href="#flow">進め方</a>
-      <a class="btn fill" href="#contact">ご相談</a>
+      <a class="btn fill" href="#contact">お問い合わせ</a>
     </nav>
   </div>
 </header>
@@ -156,7 +158,7 @@ dialog.player::backdrop{background:rgba(8,8,10,.86)}
       <p class="lead">解説・広告・音楽PV・アニメ。字幕とテロップ、図やグラフの動き、音量のそろえまで、一人で仕上げます。</p>
       <div class="actions">
         <a class="btn fill" href="#works">作品を見る</a>
-        <a class="btn line" href="#contact">ご相談・お見積り</a>
+        <a class="btn line" href="#contact">お問い合わせ・お見積り</a>
       </div>
     </div>
     <div class="screens">
@@ -213,7 +215,7 @@ dialog.player::backdrop{background:rgba(8,8,10,.86)}
   <section id="flow" class="wrap">
     <h2>ご依頼の流れ</h2>
     <ol class="steps">
-      <li><div class="n">01</div><strong>ご相談</strong><span>目的・長さ・使う場所をうかがいます</span></li>
+      <li><div class="n">01</div><strong>お問い合わせ</strong><span>目的・長さ・使う場所をうかがいます</span></li>
       <li><div class="n">02</div><strong>構成案</strong><span>場面の流れと字幕の案を表でお見せします</span></li>
       <li><div class="n">03</div><strong>初稿</strong><span>動く形で確認していただきます</span></li>
       <li><div class="n">04</div><strong>修正</strong><span>お見積りで決めた回数まで直します</span></li>
@@ -224,7 +226,7 @@ dialog.player::backdrop{background:rgba(8,8,10,.86)}
   <section id="contact" class="wrap">
     <div class="cta">
       <div>
-        <h2>動画編集のご相談はこちら</h2>
+        <h2>動画編集のお問い合わせはこちら</h2>
         <p>長さ・本数・納期をお知らせください。お見積りをお送りします。</p>
       </div>
       <div class="links">
